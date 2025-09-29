@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap');
+        body{
+            font-family: Arial;
+            background: lightskyblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .container{
+            background-color: whitesmoke;
+            border: 1px solid darkblue;
+            border-radius: 5px;
+            width: 450px;
+            height: 500px;
+            box-shadow: 0 4px 10px gray;
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        label{
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input{
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        button{
+            color: black;
+            background-color: lightskyblue;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px;
+        }
+
+        #captchaCode {
+            font-family: "Mrs Saint Delafield", cursive;
+            letter-spacing: 5px;
+            font-weight: initial;
+            user-select: none;
+            margin-left: 30px;
+        }
+
+        .captcha-container{
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .captcha-container input{
+            flex: 1;
+        }
+
+        .captcha-container button {
+            align-self: stretch;
+            margin-bottom: 15px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form id="loginForm" action="/login" method="post">
+            <h1>Login form</h1>
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter email" required>
+
+            <label>Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter password" required>
+
+            <label>Enter captcha
+                <span id="captchaCode"></span>
+            </label>
+            <div class="captcha-container">
+                <input id="captchaInput" type="text" placeholder="Enter captcha" required>
+                <button type="button" id="refresh">↻</button>
+            </div>
+
+            <button type="submit">Login</button>
+            <p>Don't have an account? <a href="../registration">Register</a></p>
+        </form>
+    </div>
+    <script>
+        let captcha = '';
+
+        function generateCaptcha(){
+            const elements = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            const elementsLen  = elements.length;
+            let currentCombination = '';
+
+            for(let i=0; i<6; i++){
+                const index = Math.floor(Math.random() * elementsLen);
+                currentCombination += elements.charAt(index);
+            }
+
+            captcha = currentCombination;
+        }
+
+        generateCaptcha();
+        document.getElementById('captchaCode').innerText = captcha;
+
+        /* ---------- */
+
+        const refreshButton = document.getElementById('refresh');
+
+        refreshButton.addEventListener('click', () => {
+            generateCaptcha();
+            document.getElementById('captchaCode').innerText = captcha;
+        });
+
+        /* ---------- */
+
+        const form = document.getElementById('loginForm');
+        const captchaInput = document.getElementById("captchaInput");
+        const passwordInput = document.getElementById("password");
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Password validation
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=]).{8,}$/;
+            const password = passwordInput.value;
+            if (!passwordRegex.test(password)) {
+                alert("Password must be at least 8 chars, include an uppercase letter, a number, and a special character.");
+                return;
+            }
+
+            // Captcha validation
+            const input = captchaInput.value;
+            if (input !== captcha) {
+                alert("Invalid captcha. Try again!")
+                return;
+            }
+
+            // Prepare form data
+            const formData = new FormData(form);
+            const params = new URLSearchParams(formData);
+
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: params
+            });
+
+            if (response.redirected) {
+                window.location.href = response.url;
+            } else {
+                const data = await response.json();
+                alert(data.message);
+            }
+        });
+    </script>
+    </body>
+</html>

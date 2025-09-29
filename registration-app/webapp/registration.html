@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: lightskyblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .container{
+            background-color: whitesmoke;
+            border: 1px solid darkblue;
+            border-radius: 5px;
+            width: 450px;
+            height: 550px;
+            box-shadow: 0 4px 10px gray;
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        label{
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input{
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        button{
+            color: black;
+            background-color: lightskyblue;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <form id="registrationForm" action="/registration" method="post">
+        <h1>Registration form</h1>
+        <label>First name</label>
+        <input id="firstname" type="text" name="firstname" placeholder="Enter your first name" required>
+
+        <label>Last name</label>
+        <input id="lastname" type="text" name="lastname" placeholder="Enter your last name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter email" required>
+
+        <label>Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Registration</button>
+        <p>Already have an account? <a href="../login">Login</a></p>
+    </form>
+</div>
+<script>
+    const form = document.getElementById("registrationForm");
+    const passwordInput = document.getElementById("password");
+    const firstName = document.getElementById("firstname");
+    const lastName = document.getElementById("lastname");
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Password validation
+        const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$%^&+=]).{8,}$/;
+        const password = passwordInput.value;
+        if (!passwordRegex.test(password)) {
+            alert("Password must be at least 8 chars, include an uppercase letter, a number, and a special character.");
+            return;
+        }
+
+        if(lastName.length < 2 || firstName.length < 2){
+            alert("First name and last name must be at least 2 characters long.");
+            return;
+        }
+    });
+</script>
+</body>
+</html>

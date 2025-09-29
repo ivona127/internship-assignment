@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home page</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: lightskyblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background-color: whitesmoke;
+            border: 1px solid darkblue;
+            border-radius: 5px;
+            width: 600px;
+            height: 450px;
+            box-shadow: 0 4px 10px gray;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        button{
+            color: black;
+            background-color: lightskyblue;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px;
+        }
+
+        .container-buttons{
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Hello, ${firstName} ${lastName}!</h1>
+    <div class="container-buttons">
+        <button type="submit">Update Info</button>
+        <button type="button" onclick="window.location.href='/logout'">Log out</button>
+    </div>
+</div>
+</body>
+</html>
